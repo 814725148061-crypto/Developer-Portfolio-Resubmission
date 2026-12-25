@@ -4,1326 +4,345 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-          content="Varshini's personal developer portfolio showcasing skills, projects and learning journey.">
-
-    <title>Varshini | Developer Portfolio</title>
-
-    <style>
-        /* ===== GLOBAL STYLING ===== */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --background: #0b1020;
-            --surface: #151e35;
-            --card: #1c2945;
-            --text: #f1f5f9;
-            --muted: #b3bfd2;
-            --accent: #a78bfa;
-            --border: #354362;
-        }
-
-        body.light {
-            --background: #f4f5fc;
-            --surface: #ffffff;
-            --card: #e9eafd;
-            --text: #20243a;
-            --muted: #555e72;
-            --accent: #7042d6;
-            --border: #d4d4e5;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: var(--background);
-            color: var(--text);
-            line-height: 1.7;
-            transition: background 0.3s, color 0.3s;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1150px;
-            margin: auto;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font-family: inherit;
-        }
-
-        /* ===== SCROLL PROGRESS ===== */
-
-        .progress-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            z-index: 1000;
-        }
-
-        #progressBar {
-            width: 0%;
-            height: 4px;
-            background: var(--accent);
-        }
-
-        /* ===== HEADER ===== */
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .navbar {
-            min-height: 75px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .logo {
-            color: var(--accent);
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            font-size: 14px;
-            color: var(--text);
-        }
-
-        nav a:hover {
-            color: var(--accent);
-        }
-
-        .theme-btn {
-            padding: 9px 13px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--text);
-            background: var(--card);
-            cursor: pointer;
-        }
-
-        /* ===== COMMON SECTIONS ===== */
-
-        section {
-            padding: 85px 0;
-            scroll-margin-top: 75px;
-        }
-
-        .section-title {
-            font-size: 32px;
-            text-align: center;
-            color: var(--accent);
-            margin-bottom: 10px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: var(--muted);
-            margin-bottom: 40px;
-        }
-
-        /* ===== HERO ===== */
-
-        .hero {
-            min-height: 550px;
-            display: flex;
-            align-items: center;
-            background:
-                radial-gradient(circle at 85% 20%,
-                #39265d, transparent 35%),
-                var(--background);
-        }
-
-        .hero-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 45px;
-        }
-
-        .hero-text {
-            flex: 1;
-        }
-
-        .welcome {
-            color: var(--accent);
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
-
-        .hero h1 {
-            font-size: clamp(36px, 5vw, 58px);
-            line-height: 1.2;
-            margin: 15px 0;
-        }
-
-        .hero h1 span {
-            color: var(--accent);
-        }
-
-        .hero h2 {
-            font-size: 21px;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            color: var(--muted);
-            margin-bottom: 25px;
-        }
-
-        .profile-image {
-            width: 250px;
-            height: 250px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid var(--accent);
-            box-shadow: 0 0 35px #8b5cf655;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #8758e8;
-            color: white;
-            padding: 12px 23px;
-            border: none;
-            border-radius: 7px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            background: #6840c5;
-            transform: translateY(-3px);
-        }
-
-        .secondary-btn {
-            margin-left: 10px;
-            background: transparent;
-            border: 1px solid var(--accent);
-            color: var(--text);
-        }
-
-        /* ===== ABOUT ===== */
-
-        #about {
-            background: var(--surface);
-        }
-
-        .about-content {
-            max-width: 850px;
-            margin: auto;
-            text-align: center;
-            color: var(--muted);
-        }
-
-        .about-content p {
-            margin-bottom: 17px;
-        }
-
-        .about-cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-top: 30px;
-        }
-
-        .info-card {
-            background: var(--card);
-            padding: 22px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-        }
-
-        .info-card h3 {
-            color: var(--accent);
-            font-size: 16px;
-        }
-
-        /* ===== SKILLS ===== */
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-        }
-
-        .skill-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 20px;
-        }
-
-        .skill-heading {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
-
-        .skill-heading span:last-child {
-            color: var(--accent);
-        }
-
-        .skill-track {
-            height: 9px;
-            border-radius: 20px;
-            background: var(--border);
-            overflow: hidden;
-        }
-
-        .skill-fill {
-            height: 100%;
-            width: 0;
-            background: linear-gradient(90deg, #7042d6, #b69aff);
-            border-radius: 20px;
-            transition: width 1.5s ease;
-        }
-
-        /* ===== PROJECTS ===== */
-
-        #projects {
-            background: var(--surface);
-        }
-
-        .filter-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 30px;
-        }
-
-        .filter-btn {
-            padding: 9px 18px;
-            border: 1px solid var(--accent);
-            background: transparent;
-            color: var(--text);
-            border-radius: 20px;
-            cursor: pointer;
-        }
-
-        .filter-btn.active,
-        .filter-btn:hover {
-            background: #8758e8;
-            color: white;
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
-
-        .project-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-7px);
-            border-color: var(--accent);
-        }
-
-        .project-card img {
-            width: 100%;
-            height: 190px;
-            object-fit: cover;
-        }
-
-        .project-info {
-            padding: 20px;
-        }
-
-        .project-info h3 {
-            color: var(--accent);
-            margin-bottom: 10px;
-        }
-
-        .project-info p {
-            color: var(--muted);
-            font-size: 14px;
-            margin-bottom: 12px;
-        }
-
-        .technology {
-            color: var(--accent) !important;
-            font-weight: bold;
-        }
-
-        /* ===== LEARNING JOURNEY ===== */
-
-        .learning-box {
-            max-width: 850px;
-            margin: auto;
-            background: var(--card);
-            padding: 30px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-
-        .learning-box ul {
-            padding-left: 25px;
-            color: var(--muted);
-        }
-
-        .learning-box li {
-            margin: 12px 0;
-        }
-
-        /* ===== HTML KNOWLEDGE ===== */
-
-        #html-concepts {
-            background: var(--surface);
-        }
-
-        .concept-box {
-            max-width: 900px;
-            margin: auto;
-            padding: 30px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-        }
-
-        .concept-box h3 {
-            color: var(--accent);
-            margin-bottom: 12px;
-        }
-
-        .concept-box p {
-            color: var(--muted);
-            margin-bottom: 20px;
-        }
-
-        .concept-box a {
-            color: var(--accent);
-            text-decoration: underline;
-        }
-
-        /* ===== CONTACT ===== */
-
-        .contact-box {
-            max-width: 650px;
-            margin: auto;
-            padding: 30px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            background: var(--background);
-            color: var(--text);
-            font-size: 15px;
-        }
-
-        .form-group textarea {
-            height: 130px;
-            resize: vertical;
-        }
-
-        #formMessage {
-            margin-top: 15px;
-            color: #34d399;
-        }
-
-        /* ===== FOOTER ===== */
-
-        footer {
-            text-align: center;
-            background: var(--surface);
-            padding: 30px;
-            border-top: 1px solid var(--border);
-            color: var(--muted);
-        }
-
-        footer a {
-            color: var(--accent);
-        }
-
-        /* ===== BACK TO TOP ===== */
-
-        #topButton {
-            position: fixed;
-            right: 22px;
-            bottom: 22px;
-            width: 45px;
-            height: 45px;
-            background: #8758e8;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            font-size: 20px;
-            cursor: pointer;
-            display: none;
-            z-index: 99;
-        }
-
-        /* ===== ANIMATIONS ===== */
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(25px);
-            transition: opacity 0.7s, transform 0.7s;
-        }
-
-        .reveal.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ===== RESPONSIVE DESIGN ===== */
-
-        @media(max-width: 850px) {
-            .navbar {
-                flex-direction: column;
-                padding: 15px 0;
-            }
-
-            nav ul {
-                justify-content: center;
-                gap: 14px;
-            }
-
-            .hero-content {
-                flex-direction: column-reverse;
-                text-align: center;
-                padding: 45px 0;
-            }
-
-            .project-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media(max-width: 550px) {
-            .project-grid,
-            .skills-grid,
-            .about-cards {
-                grid-template-columns: 1fr;
-            }
-
-            .profile-image {
-                width: 190px;
-                height: 190px;
-            }
-
-            .section-title {
-                font-size: 27px;
-            }
-
-            .secondary-btn {
-                margin: 10px 0 0;
-            }
-
-            .container {
-                width: 92%;
-            }
-        }
-    </style>
+    <meta name="description" content="Varshini's personal portfolio showcasing web development skills, projects and learning journey.">
+    <title>Varshini Raja | Beyond the Code</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- External CSS file -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- SCROLL PROGRESS BAR -->
-
-    <div class="progress-container">
-        <div id="progressBar"></div>
-    </div>
-
-    <!-- HEADER AND NAVIGATION -->
-
+    <!-- Header and Navigation -->
     <header>
-        <div class="container navbar">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="#home" class="logo">Beyond<span>.</span></a>
 
-            <a href="#home" class="logo">Varshini.</a>
-
-            <nav aria-label="Main navigation">
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#learning">Learning</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-
-            <button class="theme-btn" id="themeToggle"
-                    type="button" aria-label="Switch colour theme">
-                ☀ Light Mode
-            </button>
-
-        </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#learning">Learning</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main>
 
-        <!-- HOME SECTION -->
-
+        <!-- Hero Section -->
         <section class="hero" id="home">
-
-            <div class="container hero-content">
+            <div class="hero-content container">
 
                 <div class="hero-text">
-
-                    <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+                    <span class="eyebrow">Welcome to my creative space</span>
 
                     <h1>Hello, I'm <span>Varshini</span></h1>
 
                     <h2>Aspiring Web Developer</h2>
 
                     <p>
-                        I am a passionate student interested in
-                        technology, programming and creative web design.
-                        I enjoy learning new technologies and building
-                        useful digital experiences.
+                        I am a passionate engineering student who enjoys
+                        exploring technology, building creative solutions
+                        and turning ideas into meaningful digital experiences.
+                        I believe every line of code is an opportunity to learn
+                        something new.
                     </p>
 
-                    <a href="#projects" class="btn">
-                        Explore My Work
-                    </a>
-
-                    <a href="#contact" class="btn secondary-btn">
-                        Contact Me
-                    </a>
-
+                    <a href="#projects" class="button">Explore My Work</a>
+                    <a href="#contact" class="button button-outline">Contact Me</a>
                 </div>
 
-                <div>
-
+                <div class="hero-image">
                     <img
-                        class="profile-image"
-                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500"
-                        alt="Illustrative profile portrait for Varshini's portfolio">
-
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=85"
+                        alt="Portrait photograph representing a young woman developer">
                 </div>
 
             </div>
-
         </section>
 
-        <!-- ABOUT SECTION -->
-
+        <!-- About Section -->
         <section id="about">
+            <div class="container">
 
-            <div class="container reveal">
-
-                <h2 class="section-title">About Me</h2>
-
-                <p class="section-subtitle">
-                    A little introduction about myself.
-                </p>
-
-                <div class="about-content">
-
-                    <p>
-                        Hello! I am Varshini, an enthusiastic student
-                        exploring the world of web development and
-                        programming. I enjoy creating websites that
-                        combine attractive designs with useful features.
-                    </p>
-
-                    <p>
-                        This portfolio is developed as part of my
-                        internship assignment to demonstrate my
-                        understanding of HTML, CSS and basic
-                        JavaScript concepts.
-                    </p>
-
-                    <p>
-                        My goal is to strengthen my technical knowledge,
-                        develop practical projects and become a skilled
-                        software developer.
-                    </p>
-
-                    <div class="about-cards">
-
-                        <article class="info-card">
-                            <h3>Education</h3>
-                            <p>Student</p>
-                        </article>
-
-                        <article class="info-card">
-                            <h3>Interest</h3>
-                            <p>Web Development</p>
-                        </article>
-
-                        <article class="info-card">
-                            <h3>Career Goal</h3>
-                            <p>Software Developer</p>
-                        </article>
-
-                    </div>
-
+                <div class="section-heading">
+                    <h2>About <span>Me</span></h2>
+                    <p>A little introduction about my interests and goals.</p>
                 </div>
 
-            </div>
+                <div class="about-grid">
 
+                    <article class="info-card">
+                        <div class="card-icon" aria-hidden="true">🎓</div>
+                        <h3>My Education</h3>
+                        <p>
+                            I am pursuing B.E. in Artificial Intelligence
+                            and Machine Learning at SRM TRP Engineering College.
+                            I enjoy learning how technology can solve real-world problems.
+                        </p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="card-icon" aria-hidden="true">💡</div>
+                        <h3>My Interests</h3>
+                        <p>
+                            I am interested in web development, artificial
+                            intelligence, creative problem-solving and
+                            building user-friendly digital applications.
+                        </p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="card-icon" aria-hidden="true">🚀</div>
+                        <h3>My Goal</h3>
+                        <p>
+                            My goal is to strengthen my technical knowledge,
+                            gain practical experience and create useful
+                            technology projects that make a difference.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
         </section>
 
-        <!-- SKILLS SECTION -->
+        <!-- Skills Section -->
+        <section class="skills-section" id="skills">
+            <div class="container">
 
-        <section id="skills">
-
-            <div class="container reveal">
-
-                <h2 class="section-title">Technical Skills</h2>
-
-                <p class="section-subtitle">
-                    Technologies and concepts I am developing.
-                </p>
+                <div class="section-heading">
+                    <h2>My <span>Skills</span></h2>
+                    <p>Technologies and abilities I am developing.</p>
+                </div>
 
                 <div class="skills-grid">
 
-                    <div class="skill-card">
-                        <div class="skill-heading">
+                    <div class="skill-item">
+                        <div class="skill-info">
                             <span>HTML5</span>
                             <span>90%</span>
                         </div>
                         <div class="skill-track">
-                            <div class="skill-fill" data-width="90%"></div>
+                            <div class="skill-fill" style="--level: 90%;"></div>
                         </div>
                     </div>
 
-                    <div class="skill-card">
-                        <div class="skill-heading">
+                    <div class="skill-item">
+                        <div class="skill-info">
                             <span>CSS3</span>
                             <span>85%</span>
                         </div>
                         <div class="skill-track">
-                            <div class="skill-fill" data-width="85%"></div>
+                            <div class="skill-fill" style="--level: 85%;"></div>
                         </div>
                     </div>
 
-                    <div class="skill-card">
-                        <div class="skill-heading">
+                    <div class="skill-item">
+                        <div class="skill-info">
                             <span>JavaScript</span>
                             <span>65%</span>
                         </div>
                         <div class="skill-track">
-                            <div class="skill-fill" data-width="65%"></div>
+                            <div class="skill-fill" style="--level: 65%;"></div>
                         </div>
                     </div>
 
-                    <div class="skill-card">
-                        <div class="skill-heading">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Python</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" style="--level: 80%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-info">
                             <span>Responsive Design</span>
                             <span>75%</span>
                         </div>
                         <div class="skill-track">
-                            <div class="skill-fill" data-width="75%"></div>
+                            <div class="skill-fill" style="--level: 75%;"></div>
                         </div>
                     </div>
 
-                    <div class="skill-card">
-                        <div class="skill-heading">
-                            <span>VS Code</span>
-                            <span>85%</span>
-                        </div>
-                        <div class="skill-track">
-                            <div class="skill-fill" data-width="85%"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-card">
-                        <div class="skill-heading">
+                    <div class="skill-item">
+                        <div class="skill-info">
                             <span>Git and GitHub</span>
                             <span>70%</span>
                         </div>
                         <div class="skill-track">
-                            <div class="skill-fill" data-width="70%"></div>
+                            <div class="skill-fill" style="--level: 70%;"></div>
                         </div>
                     </div>
 
                 </div>
-
             </div>
-
         </section>
 
-        <!-- PROJECTS SECTION -->
-
+        <!-- Projects Section -->
         <section id="projects">
+            <div class="container">
 
-            <div class="container reveal">
-
-                <h2 class="section-title">My Projects</h2>
-
-                <p class="section-subtitle">
-                    Practical work and development ideas.
-                </p>
-
-                <!-- PROJECT FILTERS -->
-
-                <div class="filter-buttons">
-
-                    <button class="filter-btn active"
-                            data-filter="all">
-                        All Projects
-                    </button>
-
-                    <button class="filter-btn"
-                            data-filter="web">
-                        Web Design
-                    </button>
-
-                    <button class="filter-btn"
-                            data-filter="application">
-                        Applications
-                    </button>
-
+                <div class="section-heading">
+                    <h2>My <span>Projects</span></h2>
+                    <p>A selection of ideas and projects I have explored.</p>
                 </div>
 
                 <div class="project-grid">
 
-                    <article class="project-card"
-                             data-category="web">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
-                            alt="Computer displaying a web development workspace">
-
-                        <div class="project-info">
-
-                            <h3>Personal Portfolio Website</h3>
-
+                    <article class="project-card">
+                        <div class="project-visual" aria-hidden="true">🏫</div>
+                        <div class="project-content">
+                            <h3>Campus Connect</h3>
                             <p>
-                                A multi-section portfolio website
-                                designed to showcase personal details,
-                                skills, projects and contact information.
+                                A campus-focused concept designed to bring
+                                useful student information and communication
+                                into one accessible digital space.
                             </p>
-
-                            <p class="technology">
-                                HTML5, CSS3 and JavaScript
-                            </p>
-
+                            <span class="project-tag">Campus Technology</span>
                         </div>
-
                     </article>
 
-                    <article class="project-card"
-                             data-category="application">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=700"
-                            alt="Notebook and workspace for organizing tasks">
-
-                        <div class="project-info">
-
-                            <h3>Task Management Interface</h3>
-
+                    <article class="project-card">
+                        <div class="project-visual" aria-hidden="true">💻</div>
+                        <div class="project-content">
+                            <h3>Digital Portfolio</h3>
                             <p>
-                                A task management application concept
-                                designed to organize daily activities
-                                and improve productivity.
+                                A personal portfolio website created to present
+                                my background, technical skills, interests
+                                and learning journey.
                             </p>
-
-                            <p class="technology">
-                                HTML, CSS and JavaScript
-                            </p>
-
+                            <span class="project-tag">HTML and CSS</span>
                         </div>
-
                     </article>
 
-                    <article class="project-card"
-                             data-category="web">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
-                            alt="Laptop and digital communication workspace">
-
-                        <div class="project-info">
-
-                            <h3>Contact Form Design</h3>
-
+                    <article class="project-card">
+                        <div class="project-visual" aria-hidden="true">🔔</div>
+                        <div class="project-content">
+                            <h3>Smart Alert System</h3>
                             <p>
-                                A user-friendly contact form interface
-                                with name, email and message fields
-                                and basic validation.
+                                A concept for a smart notification system
+                                that aims to provide timely alerts and
+                                improve everyday awareness.
                             </p>
-
-                            <p class="technology">
-                                HTML5 and CSS3
-                            </p>
-
+                            <span class="project-tag">Smart Technology</span>
                         </div>
-
                     </article>
 
                 </div>
-
             </div>
-
         </section>
 
-        <!-- LEARNING OUTCOMES -->
-
+        <!-- HTML Learning Section -->
         <section id="learning">
+            <div class="container">
 
-            <div class="container reveal">
-
-                <h2 class="section-title">My Learning Journey</h2>
-
-                <p class="section-subtitle">
-                    Important concepts and practical knowledge gained.
-                </p>
+                <div class="section-heading">
+                    <h2>My Learning <span>Journey</span></h2>
+                    <p>Building a strong foundation in web development.</p>
+                </div>
 
                 <div class="learning-box">
-
-                    <ul>
-
-                        <li>
-                            Understood the structure of HTML documents
-                            using DOCTYPE, html, head and body.
-                        </li>
-
-                        <li>
-                            Practiced semantic elements including
-                            header, nav, main, section, article and footer.
-                        </li>
-
-                        <li>
-                            Learned to use HTML attributes such as
-                            id, class, href, src and alt.
-                        </li>
-
-                        <li>
-                            Created navigation links to different
-                            sections of a website.
-                        </li>
-
-                        <li>
-                            Developed a contact form with required
-                            input fields and basic validation.
-                        </li>
-
-                        <li>
-                            Applied CSS for layouts, colors,
-                            typography and responsive design.
-                        </li>
-
-                        <li>
-                            Used JavaScript to implement interactive
-                            features and respond to user actions.
-                        </li>
-
-                        <li>
-                            Practiced saving, running and testing
-                            projects using Visual Studio Code.
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- HTML CONCEPTS AND MDN -->
-
-        <section id="html-concepts">
-
-            <div class="container reveal">
-
-                <h2 class="section-title">HTML Knowledge</h2>
-
-                <p class="section-subtitle">
-                    Understanding the foundation of web development.
-                </p>
-
-                <div class="concept-box">
-
-                    <h3>HTML Tags, Attributes and Semantic Elements</h3>
+                    <h3>What I Learned About HTML</h3>
 
                     <p>
-                        HTML (HyperText Markup Language) is used to
-                        structure content on web pages. HTML tags are
-                        keywords enclosed in angle brackets that define
-                        elements. For example, the h1 tag creates a
-                        heading, while the p tag creates a paragraph.
-                        Attributes provide additional information about
-                        elements. For example, the src attribute defines
-                        an image location, and alt provides alternative
-                        text. Semantic elements describe the meaning
-                        and purpose of website content. Examples include
-                        header for introductory content, nav for
-                        navigation, main for primary content, section
-                        for grouped information, article for independent
-                        content and footer for closing information.
-                        These elements improve accessibility, readability
-                        and search engine understanding.
-                    </p>
-
-                    <h3>Official MDN Learning Resource</h3>
-
-                    <p>
-                        I referred to the Mozilla Developer Network
-                        documentation to understand the basic syntax
-                        and structure of HTML.
+                        HTML (HyperText Markup Language) provides the structure
+                        of a webpage. HTML tags define elements such as headings,
+                        paragraphs, images and links. Attributes provide
+                        additional information about elements, such as an
+                        image's alternative text or a link's destination.
+                        Semantic elements such as header, nav, main, section
+                        and footer describe the purpose of different page
+                        areas. Using semantic HTML improves readability,
+                        accessibility and the organisation of a website.
+                        It also makes the page easier for browsers and
+                        assistive technologies to understand.
                     </p>
 
                     <a
-                        href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
+                        class="text-link"
+                        href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content"
                         target="_blank"
                         rel="noopener noreferrer">
-                        Read the MDN HTML Basics Guide
+                        Explore the MDN HTML Guide →
                     </a>
-
                 </div>
 
             </div>
-
         </section>
 
-        <!-- CONTACT SECTION -->
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact">
+            <div class="container">
 
-        <section id="contact">
+                <div class="section-heading">
+                    <h2>Get in <span>Touch</span></h2>
+                    <p>Have an idea or opportunity? I would love to connect.</p>
+                </div>
 
-            <div class="container reveal">
-
-                <h2 class="section-title">Get In Touch</h2>
-
-                <p class="section-subtitle">
-                    Have a question or want to connect? Send a message.
-                </p>
-
-                <div class="contact-box">
-
-                    <form id="contactForm">
-
+                <div class="contact-card">
+                    <form>
                         <div class="form-group">
-
-                            <label for="name">Full Name</label>
-
+                            <label for="name">Your Name</label>
                             <input
                                 type="text"
                                 id="name"
                                 name="name"
                                 placeholder="Enter your name"
                                 required>
-
                         </div>
 
                         <div class="form-group">
-
                             <label for="email">Email Address</label>
-
                             <input
                                 type="email"
                                 id="email"
                                 name="email"
                                 placeholder="Enter your email"
                                 required>
-
                         </div>
 
                         <div class="form-group">
-
                             <label for="message">Your Message</label>
-
                             <textarea
                                 id="message"
                                 name="message"
-                                placeholder="Write your message..."
+                                placeholder="Write your message here..."
                                 required></textarea>
-
                         </div>
 
-                        <button type="submit" class="btn">
-                            Submit Message
+                        <button type="button" class="button">
+                            Send Message
                         </button>
 
-                        <p id="formMessage"
-                           role="status"
-                           aria-live="polite"></p>
-
+                        <p class="contact-note">
+                            This is a demonstration contact form. Message
+                            delivery will be added in a future development stage.
+                        </p>
                     </form>
-
                 </div>
 
             </div>
-
         </section>
 
     </main>
 
-    <!-- FOOTER -->
-
+    <!-- Footer -->
     <footer>
-
         <div class="container">
-
-            <p>
-                &copy; <span id="currentYear"></span>
-                Varshini's Developer Portfolio.
-            </p>
-
-            <p>
-                Designed and developed using HTML, CSS and JavaScript.
-            </p>
-
-            <p>
-                <a href="#home">Back to Top ↑</a>
-            </p>
-
+            <p>Designed and created by <span>Varshini Raja</span> | Beyond the Code</p>
+            <p>© 2026 All Rights Reserved.</p>
         </div>
-
     </footer>
-
-    <!-- BACK TO TOP BUTTON -->
-
-    <button id="topButton"
-            type="button"
-            aria-label="Back to top">
-        ↑
-    </button>
-
-    <!-- JAVASCRIPT INTERACTIVE FEATURES -->
-
-    <script>
-
-        // 1. CURRENT YEAR
-
-        document.getElementById("currentYear").textContent =
-            new Date().getFullYear();
-
-
-        // 2. DARK AND LIGHT MODE
-
-        const themeToggle = document.getElementById("themeToggle");
-
-        themeToggle.addEventListener("click", function() {
-
-            document.body.classList.toggle("light");
-
-            if (document.body.classList.contains("light")) {
-                themeToggle.textContent = "🌙 Dark Mode";
-            } else {
-                themeToggle.textContent = "☀ Light Mode";
-            }
-
-        });
-
-
-        // 3. SCROLL PROGRESS AND BACK TO TOP
-
-        const progressBar = document.getElementById("progressBar");
-        const topButton = document.getElementById("topButton");
-
-        window.addEventListener("scroll", function() {
-
-            const scrollable =
-                document.documentElement.scrollHeight -
-                window.innerHeight;
-
-            const progress =
-                scrollable > 0
-                ? (window.scrollY / scrollable) * 100
-                : 0;
-
-            progressBar.style.width = progress + "%";
-
-            if (window.scrollY > 300) {
-                topButton.style.display = "block";
-            } else {
-                topButton.style.display = "none";
-            }
-
-        });
-
-        topButton.addEventListener("click", function() {
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-
-        });
-
-
-        // 4. PROJECT CATEGORY FILTER
-
-        const filterButtons =
-            document.querySelectorAll(".filter-btn");
-
-        const projectCards =
-            document.querySelectorAll(".project-card");
-
-        filterButtons.forEach(function(button) {
-
-            button.addEventListener("click", function() {
-
-                const filter = button.dataset.filter;
-
-                filterButtons.forEach(function(item) {
-                    item.classList.remove("active");
-                });
-
-                button.classList.add("active");
-
-                projectCards.forEach(function(card) {
-
-                    if (
-                        filter === "all" ||
-                        card.dataset.category === filter
-                    ) {
-                        card.style.display = "block";
-                    } else {
-                        card.style.display = "none";
-                    }
-
-                });
-
-            });
-
-        });
-
-
-        // 5. ANIMATED SKILL BARS
-
-        const skillBars =
-            document.querySelectorAll(".skill-fill");
-
-        const skillObserver = new IntersectionObserver(
-            function(entries) {
-
-                entries.forEach(function(entry) {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.style.width =
-                            entry.target.dataset.width;
-
-                    }
-
-                });
-
-            },
-            { threshold: 0.3 }
-        );
-
-        skillBars.forEach(function(bar) {
-            skillObserver.observe(bar);
-        });
-
-
-        // 6. SCROLL REVEAL ANIMATION
-
-        const revealElements =
-            document.querySelectorAll(".reveal");
-
-        const revealObserver = new IntersectionObserver(
-            function(entries) {
-
-                entries.forEach(function(entry) {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add("show");
-
-                    }
-
-                });
-
-            },
-            { threshold: 0.1 }
-        );
-
-        revealElements.forEach(function(element) {
-            revealObserver.observe(element);
-        });
-
-
-        // 7. CONTACT FORM VALIDATION AND DEMONSTRATION
-
-        const contactForm =
-            document.getElementById("contactForm");
-
-        contactForm.addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            const name =
-                document.getElementById("name").value.trim();
-
-            const email =
-                document.getElementById("email").value.trim();
-
-            const message =
-                document.getElementById("message").value.trim();
-
-            const formMessage =
-                document.getElementById("formMessage");
-
-            if (!name || !email || !message) {
-
-                formMessage.textContent =
-                    "Please complete all the fields.";
-
-                return;
-
-            }
-
-            formMessage.textContent =
-                "Thank you, " + name +
-                "! Your form demonstration was successful.";
-
-            contactForm.reset();
-
-        });
-
-    </script>
 
 </body>
 </html>
