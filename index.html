@@ -4,23 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Varshini's personal portfolio showcasing web development skills, projects and learning journey.">
+    <meta name="description" content="Varshini Raja's professional portfolio showcasing web development, technology projects and learning journey.">
+    <meta name="theme-color" content="#080d1b">
+
     <title>Varshini Raja | Beyond the Code</title>
 
-    <!-- Google Font -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- External CSS file -->
+    <!-- External CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- External JavaScript -->
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Header and Navigation -->
+    <!-- Navigation -->
     <header>
         <nav class="navbar container" aria-label="Main navigation">
+
             <a href="#home" class="logo">Beyond<span>.</span></a>
 
             <ul class="nav-links">
@@ -31,81 +37,98 @@
                 <li><a href="#learning">Learning</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+
+            <button id="themeToggle" class="theme-toggle"
+                    type="button" aria-label="Switch to light mode">
+                <span id="themeIcon" aria-hidden="true">☀️</span>
+                <span id="themeText">Light Mode</span>
+            </button>
+
         </nav>
     </header>
 
     <main>
 
-        <!-- Hero Section -->
+        <!-- Hero -->
         <section class="hero" id="home">
             <div class="hero-content container">
 
-                <div class="hero-text">
-                    <span class="eyebrow">Welcome to my creative space</span>
+                <div class="hero-text reveal">
+                    <span class="eyebrow">✦ Welcome to my creative space</span>
 
                     <h1>Hello, I'm <span>Varshini</span></h1>
 
-                    <h2>Aspiring Web Developer</h2>
+                    <h2>Aspiring Web Developer & Technology Enthusiast</h2>
 
                     <p>
-                        I am a passionate engineering student who enjoys
-                        exploring technology, building creative solutions
-                        and turning ideas into meaningful digital experiences.
-                        I believe every line of code is an opportunity to learn
-                        something new.
+                        I am an engineering student passionate about exploring
+                        technology, building creative solutions and transforming
+                        ideas into meaningful digital experiences. Every line
+                        of code is an opportunity to learn something new.
                     </p>
 
-                    <a href="#projects" class="button">Explore My Work</a>
-                    <a href="#contact" class="button button-outline">Contact Me</a>
+                    <div class="hero-actions">
+                        <a href="#projects" class="button">Explore My Work ↗</a>
+                        <a href="#contact" class="button button-outline">Contact Me</a>
+                    </div>
+
+                    <div class="hero-status">
+                        <span class="status-dot"></span>
+                        Learning, building and growing every day.
+                    </div>
                 </div>
 
-                <div class="hero-image">
+                <div class="hero-image reveal">
+                    <div class="image-glow"></div>
                     <img
                         src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=85"
-                        alt="Portrait photograph representing a young woman developer">
+                        alt="Portrait representing a young woman developer">
+                    <div class="floating-label">Creative Mind ✨</div>
                 </div>
 
             </div>
         </section>
 
-        <!-- About Section -->
+        <!-- About -->
         <section id="about">
             <div class="container">
 
-                <div class="section-heading">
+                <div class="section-heading reveal">
+                    <span class="section-label">GET TO KNOW ME</span>
                     <h2>About <span>Me</span></h2>
-                    <p>A little introduction about my interests and goals.</p>
+                    <p>A little introduction about my interests and ambitions.</p>
                 </div>
 
                 <div class="about-grid">
 
-                    <article class="info-card">
-                        <div class="card-icon" aria-hidden="true">🎓</div>
+                    <article class="info-card reveal">
+                        <div class="card-icon">🎓</div>
                         <h3>My Education</h3>
                         <p>
-                            I am pursuing B.E. in Artificial Intelligence
-                            and Machine Learning at SRM TRP Engineering College.
-                            I enjoy learning how technology can solve real-world problems.
+                            I am pursuing B.E. in Artificial Intelligence and
+                            Machine Learning at SRM TRP Engineering College.
+                            I enjoy discovering how technology solves
+                            real-world problems.
                         </p>
                     </article>
 
-                    <article class="info-card">
-                        <div class="card-icon" aria-hidden="true">💡</div>
+                    <article class="info-card reveal">
+                        <div class="card-icon">💡</div>
                         <h3>My Interests</h3>
                         <p>
                             I am interested in web development, artificial
                             intelligence, creative problem-solving and
-                            building user-friendly digital applications.
+                            building user-friendly applications.
                         </p>
                     </article>
 
-                    <article class="info-card">
-                        <div class="card-icon" aria-hidden="true">🚀</div>
+                    <article class="info-card reveal">
+                        <div class="card-icon">🚀</div>
                         <h3>My Goal</h3>
                         <p>
                             My goal is to strengthen my technical knowledge,
                             gain practical experience and create useful
-                            technology projects that make a difference.
+                            technology solutions.
                         </p>
                     </article>
 
@@ -113,94 +136,66 @@
             </div>
         </section>
 
-        <!-- Skills Section -->
+        <!-- Skills -->
         <section class="skills-section" id="skills">
             <div class="container">
 
-                <div class="section-heading">
+                <div class="section-heading reveal">
+                    <span class="section-label">MY TECHNICAL TOOLKIT</span>
                     <h2>My <span>Skills</span></h2>
-                    <p>Technologies and abilities I am developing.</p>
+                    <p>Technologies and abilities I am continuously developing.</p>
                 </div>
 
                 <div class="skills-grid">
 
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>HTML5</span>
-                            <span>90%</span>
-                        </div>
-                        <div class="skill-track">
-                            <div class="skill-fill" style="--level: 90%;"></div>
-                        </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-info"><span>HTML5</span><span>90%</span></div>
+                        <div class="skill-track"><div class="skill-fill" style="--level:90%"></div></div>
                     </div>
 
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>CSS3</span>
-                            <span>85%</span>
-                        </div>
-                        <div class="skill-track">
-                            <div class="skill-fill" style="--level: 85%;"></div>
-                        </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-info"><span>CSS3</span><span>85%</span></div>
+                        <div class="skill-track"><div class="skill-fill" style="--level:85%"></div></div>
                     </div>
 
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>JavaScript</span>
-                            <span>65%</span>
-                        </div>
-                        <div class="skill-track">
-                            <div class="skill-fill" style="--level: 65%;"></div>
-                        </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-info"><span>JavaScript</span><span>65%</span></div>
+                        <div class="skill-track"><div class="skill-fill" style="--level:65%"></div></div>
                     </div>
 
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>Python</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="skill-track">
-                            <div class="skill-fill" style="--level: 80%;"></div>
-                        </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-info"><span>Python</span><span>80%</span></div>
+                        <div class="skill-track"><div class="skill-fill" style="--level:80%"></div></div>
                     </div>
 
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>Responsive Design</span>
-                            <span>75%</span>
-                        </div>
-                        <div class="skill-track">
-                            <div class="skill-fill" style="--level: 75%;"></div>
-                        </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-info"><span>Responsive Design</span><span>75%</span></div>
+                        <div class="skill-track"><div class="skill-fill" style="--level:75%"></div></div>
                     </div>
 
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>Git and GitHub</span>
-                            <span>70%</span>
-                        </div>
-                        <div class="skill-track">
-                            <div class="skill-fill" style="--level: 70%;"></div>
-                        </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-info"><span>Git and GitHub</span><span>70%</span></div>
+                        <div class="skill-track"><div class="skill-fill" style="--level:70%"></div></div>
                     </div>
 
                 </div>
             </div>
         </section>
 
-        <!-- Projects Section -->
+        <!-- Projects -->
         <section id="projects">
             <div class="container">
 
-                <div class="section-heading">
-                    <h2>My <span>Projects</span></h2>
+                <div class="section-heading reveal">
+                    <span class="section-label">IDEAS INTO REALITY</span>
+                    <h2>Featured <span>Projects</span></h2>
                     <p>A selection of ideas and projects I have explored.</p>
                 </div>
 
                 <div class="project-grid">
 
-                    <article class="project-card">
-                        <div class="project-visual" aria-hidden="true">🏫</div>
+                    <article class="project-card reveal">
+                        <div class="project-visual">🏫</div>
                         <div class="project-content">
                             <h3>Campus Connect</h3>
                             <p>
@@ -212,27 +207,27 @@
                         </div>
                     </article>
 
-                    <article class="project-card">
-                        <div class="project-visual" aria-hidden="true">💻</div>
+                    <article class="project-card reveal">
+                        <div class="project-visual">💻</div>
                         <div class="project-content">
                             <h3>Digital Portfolio</h3>
                             <p>
-                                A personal portfolio website created to present
-                                my background, technical skills, interests
-                                and learning journey.
+                                A personal portfolio created to present my
+                                background, technical skills, interests
+                                and development journey.
                             </p>
-                            <span class="project-tag">HTML and CSS</span>
+                            <span class="project-tag">HTML • CSS • JavaScript</span>
                         </div>
                     </article>
 
-                    <article class="project-card">
-                        <div class="project-visual" aria-hidden="true">🔔</div>
+                    <article class="project-card reveal">
+                        <div class="project-visual">🔔</div>
                         <div class="project-content">
                             <h3>Smart Alert System</h3>
                             <p>
-                                A concept for a smart notification system
-                                that aims to provide timely alerts and
-                                improve everyday awareness.
+                                A smart notification concept that aims to
+                                provide timely alerts and improve everyday
+                                awareness.
                             </p>
                             <span class="project-tag">Smart Technology</span>
                         </div>
@@ -242,95 +237,153 @@
             </div>
         </section>
 
-        <!-- HTML Learning Section -->
-        <section id="learning">
+        <!-- JavaScript Learning -->
+        <section class="learning-section" id="learning">
             <div class="container">
 
-                <div class="section-heading">
-                    <h2>My Learning <span>Journey</span></h2>
-                    <p>Building a strong foundation in web development.</p>
+                <div class="section-heading reveal">
+                    <span class="section-label">WEEK 3 DEVELOPMENT</span>
+                    <h2>My JavaScript <span>Journey</span></h2>
+                    <p>Understanding the language that makes websites interactive.</p>
                 </div>
 
-                <div class="learning-box">
-                    <h3>What I Learned About HTML</h3>
+                <div class="learning-box reveal">
+
+                    <div class="learning-icon">⚡</div>
+
+                    <h3>What I Learned About JavaScript</h3>
 
                     <p>
-                        HTML (HyperText Markup Language) provides the structure
-                        of a webpage. HTML tags define elements such as headings,
-                        paragraphs, images and links. Attributes provide
-                        additional information about elements, such as an
-                        image's alternative text or a link's destination.
-                        Semantic elements such as header, nav, main, section
-                        and footer describe the purpose of different page
-                        areas. Using semantic HTML improves readability,
-                        accessibility and the organisation of a website.
-                        It also makes the page easier for browsers and
-                        assistive technologies to understand.
+                        JavaScript is a programming language that makes
+                        websites interactive. Variables store information
+                        that a program can use later. For example, my
+                        <strong>currentTheme</strong> variable stores whether
+                        the website is in dark or light mode. Functions are
+                        reusable blocks of code that perform specific tasks.
+                        My <strong>setTheme()</strong> function changes the
+                        website colours. Events are actions such as clicking
+                        a button, submitting a form or scrolling a page.
+                        JavaScript listens for these events and responds
+                        accordingly. In this project, clicking the theme
+                        button changes the appearance, submitting the contact
+                        form starts validation, and scrolling displays the
+                        back-to-top button.
                     </p>
 
-                    <a
-                        class="text-link"
-                        href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        Explore the MDN HTML Guide →
+                    <a class="text-link"
+                       href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Explore the official MDN JavaScript First Steps Guide ↗
                     </a>
+
                 </div>
 
             </div>
         </section>
 
-        <!-- Contact Section -->
+        <!-- FAQ -->
+        <section id="faq">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-label">QUICK KNOWLEDGE</span>
+                    <h2>Frequently Asked <span>Questions</span></h2>
+                    <p>A few things about my learning journey.</p>
+                </div>
+
+                <div class="faq-list">
+
+                    <details class="faq-item">
+                        <summary>Why did I create this portfolio?</summary>
+                        <p>
+                            I created this website to showcase my skills,
+                            projects and progress as an aspiring developer.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What technologies did I use?</summary>
+                        <p>
+                            HTML5 provides the structure, CSS3 handles the
+                            visual design and JavaScript provides interactive
+                            functionality.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What am I learning next?</summary>
+                        <p>
+                            I am continuing to improve my JavaScript,
+                            responsive development and practical
+                            programming skills.
+                        </p>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
         <section class="contact-section" id="contact">
             <div class="container">
 
-                <div class="section-heading">
+                <div class="section-heading reveal">
+                    <span class="section-label">LET'S CONNECT</span>
                     <h2>Get in <span>Touch</span></h2>
                     <p>Have an idea or opportunity? I would love to connect.</p>
                 </div>
 
-                <div class="contact-card">
-                    <form>
+                <div class="contact-card reveal">
+
+                    <form id="contactForm" novalidate>
+
                         <div class="form-group">
-                            <label for="name">Your Name</label>
-                            <input
-                                type="text"
-                                id="name"
-                                name="name"
-                                placeholder="Enter your name"
-                                required>
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name"
+                                   placeholder="Enter your full name"
+                                   autocomplete="name" required>
+                            <small class="error-message" id="nameError"></small>
                         </div>
 
                         <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                placeholder="Enter your email"
-                                required>
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email"
+                                   placeholder="example@email.com"
+                                   autocomplete="email" required>
+                            <small class="error-message" id="emailError"></small>
                         </div>
 
                         <div class="form-group">
-                            <label for="message">Your Message</label>
-                            <textarea
-                                id="message"
-                                name="message"
-                                placeholder="Write your message here..."
-                                required></textarea>
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject"
+                                   placeholder="Enter the subject" required>
+                            <small class="error-message" id="subjectError"></small>
                         </div>
 
-                        <button type="button" class="button">
-                            Send Message
+                        <div class="form-group">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" name="message"
+                                      placeholder="Write your message here..."
+                                      required></textarea>
+                            <small class="error-message" id="messageError"></small>
+                        </div>
+
+                        <button type="submit" class="button submit-button">
+                            Send Message <span aria-hidden="true">↗</span>
                         </button>
 
+                        <div id="formStatus" class="form-status"
+                             role="status" aria-live="polite"></div>
+
                         <p class="contact-note">
-                            This is a demonstration contact form. Message
-                            delivery will be added in a future development stage.
+                            This is a frontend demonstration. Form validation
+                            works locally; actual email delivery requires
+                            a connected email service or backend.
                         </p>
+
                     </form>
                 </div>
-
             </div>
         </section>
 
@@ -340,9 +393,17 @@
     <footer>
         <div class="container">
             <p>Designed and created by <span>Varshini Raja</span> | Beyond the Code</p>
-            <p>© 2026 All Rights Reserved.</p>
+            <p>Learning today. Building tomorrow. © 2026 All Rights Reserved.</p>
         </div>
     </footer>
 
+    <!-- Back to Top -->
+    <button id="backToTop" class="back-to-top"
+            type="button" aria-label="Back to top"
+            title="Back to top">
+        ↑
+    </button>
+
 </body>
 </html>
+
